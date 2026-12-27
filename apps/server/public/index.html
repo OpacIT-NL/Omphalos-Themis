@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Domino</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="login-view" class="login-view">
+    <div class="login-card">
+      <div class="brand-mark" aria-hidden="true">D</div>
+      <p class="eyebrow">DOMINO WORKSPACE</p>
+      <h1>Your work, connected.</h1>
+      <p class="muted">Mail, clients and dossiers in one secure workspace.</p>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required autofocus></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Open workspace</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-view" hidden>
+    <header class="topbar">
+      <div class="wordmark"><span class="mini-mark">D</span><strong>Domino</strong></div>
+      <div class="top-actions"><span id="identity"></span><button id="logout" class="quiet">Sign out</button></div>
+    </header>
+    <div class="workbench">
+      <nav class="rail" aria-label="Workspace">
+        <button data-view="home" class="active"><span>⌂</span>Home</button>
+        <button data-view="mail"><span>✉</span>Mail</button>
+        <button data-view="dossiers"><span>▤</span>Dossiers</button>
+        <button data-view="clients"><span>♙</span>Clients</button>
+        <button data-view="admin" class="admin-only"><span>⚙</span>Admin</button>
+      </nav>
+      <main id="content" tabindex="-1"></main>
+    </div>
+    <footer class="statusbar"><span id="status">Ready</span><span id="clock"></span></footer>
+  </div>
+
+  <dialog id="modal"><form method="dialog" id="modal-form"><div class="dialog-head"><h2 id="modal-title"></h2><button value="cancel" class="icon-button" aria-label="Close">×</button></div><div id="modal-fields"></div><p id="modal-error" class="error" role="alert"></p><div class="dialog-actions"><button value="cancel">Cancel</button><button id="modal-submit" value="default" class="primary">Save</button></div></form></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
+

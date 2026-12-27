@@ -1,0 +1,19 @@
+{
+  "name": "domino-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Notes-inspired CRM, dossier and e-mail archive suite",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "start": "npm run start --workspace @domino/server",
+    "dev": "npm run dev --workspace @domino/server",
+    "desktop": "npm run start --workspace @domino/desktop",
+    "db:migrate": "npm run db:migrate --workspace @domino/server",
+    "admin:create": "npm run admin:create --workspace @domino/server",
+    "key:generate": "npm run key:generate --workspace @domino/server",
+    "test": "npm test --workspaces --if-present"
+  },
+  "engines": { "node": ">=22.13.0" },
+  "license": "UNLICENSED"
+}
+

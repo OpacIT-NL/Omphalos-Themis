@@ -1,0 +1,22 @@
+{
+  "name": "@domino/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^39.2.4",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "nl.domino.desktop",
+    "productName": "Domino",
+    "linux": { "target": ["AppImage", "deb"], "category": "Office" },
+    "files": ["src/**/*", "package.json"]
+  }
+}
+
