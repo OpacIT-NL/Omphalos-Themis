@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Themis Selfservice</title>
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+  <section id="portal-login" class="login-page">
+    <div class="login-box">
+      <div class="login-brand">IT</div>
+      <div><h1>OpacIT Omphalos Themis</h1><p>Log in op Selfservice om dossiers, meldingen en aanvragen te bekijken.</p></div>
+      <form id="portal-login-form" class="login-form">
+        <label>E-mail<input type="email" name="email" autocomplete="username" required autofocus></label>
+        <label>Wachtwoord<input type="password" name="password" autocomplete="current-password" required></label>
+        <label>Omgeving<input name="instanceKey" value="DEFAULT" required></label>
+        <p id="login-error" class="ssp-error" role="alert"></p>
+        <button class="ssp-button" type="submit">Inloggen</button>
+        <button id="show-forgot" class="ssp-ghost-link" type="button">Wachtwoord vergeten?</button>
+      </form>
+      <form id="portal-forgot-form" class="login-form" hidden>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>Omgeving<input name="instanceKey" value="DEFAULT" required></label>
+        <p class="ssp-error" role="status"></p>
+        <button class="ssp-button" type="submit">Herstellink versturen</button>
+        <button class="ssp-ghost-link" type="button" data-back-login>Terug naar inloggen</button>
+      </form>
+      <form id="portal-reset-form" class="login-form" hidden>
+        <input type="hidden" name="token">
+        <label>Nieuw wachtwoord<input type="password" name="password" minlength="12" autocomplete="new-password" required></label>
+        <label>Herhaal wachtwoord<input type="password" name="confirmation" minlength="12" autocomplete="new-password" required></label>
+        <p class="ssp-error" role="status"></p>
+        <button class="ssp-button" type="submit">Wachtwoord wijzigen</button>
+        <button class="ssp-ghost-link" type="button" data-back-login>Terug naar inloggen</button>
+      </form>
+    </div>
+  </section>
+  <div id="portal-app" class="ssp-shell" hidden>
+    <aside class="ssp-sidebar">
+      <div class="ssp-brand"><div class="ssp-brand-mark">IT</div><div><strong>Themis</strong><span>Self Service Portal</span></div></div>
+      <nav id="portal-nav" class="ssp-nav"></nav>
+    </aside>
+    <main class="ssp-main">
+      <header class="ssp-topbar"><div><h1 id="portal-title">Selfservice</h1><p id="portal-subtitle"></p></div><div class="ssp-topbar-actions"><button class="ssp-ghost-link" data-page="profile">Mijn profiel</button><button id="portal-logout" class="ssp-ghost-link">Uitloggen</button></div></header>
+      <div id="portal-content"></div>
+    </main>
+  </div>
+  <script type="module" src="/portal.js"></script>
+</body>
+</html>

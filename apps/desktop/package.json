@@ -2,21 +2,57 @@
   "name": "@domino/desktop",
   "version": "0.1.0",
   "private": true,
+  "description": "Linux desktop client for the Themis application suite",
+  "author": "Themis Project",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "src/main.js",
+  "desktopName": "nl.domino.desktop.desktop",
   "scripts": {
     "start": "electron .",
-    "dist:linux": "electron-builder --linux AppImage deb"
+    "test": "node --test",
+    "dist:linux": "electron-builder --linux deb flatpak --x64"
   },
   "devDependencies": {
-    "electron": "^39.2.4",
-    "electron-builder": "^26.0.12"
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
   },
   "build": {
     "appId": "nl.domino.desktop",
-    "productName": "Domino",
-    "linux": { "target": ["AppImage", "deb"], "category": "Office" },
-    "files": ["src/**/*", "package.json"]
+    "productName": "Themis",
+    "artifactName": "Themis-${version}-${arch}.${ext}",
+    "linux": {
+      "target": [
+        "deb",
+        "flatpak"
+      ],
+      "category": "Office",
+      "synopsis": "Themis CRM, dossiers and e-mail desktop client",
+      "description": "A Notes-inspired desktop client for Themis CRM, dossiers, e-mail and time registration.",
+      "maintainer": "Themis Project <noreply@users.noreply.github.com>",
+      "executableName": "domino",
+      "syncDesktopName": true
+    },
+    "flatpak": {
+      "runtimeVersion": "25.08",
+      "baseVersion": "25.08",
+      "branch": "stable",
+      "useWaylandFlags": false,
+      "finishArgs": [
+        "--socket=wayland",
+        "--socket=x11",
+        "--share=ipc",
+        "--device=dri",
+        "--share=network",
+        "--talk-name=org.freedesktop.Flatpak"
+      ]
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ]
   }
 }
-

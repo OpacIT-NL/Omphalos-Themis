@@ -1,0 +1,61 @@
+.editor-workspace {
+  min-height: 100%;
+  width: 100%;
+}
+
+.editor-workspace > form {
+  margin: 0 auto;
+  max-width: 1400px;
+  padding-bottom: 30px;
+}
+
+.editor-workspace .dialog-head {
+  background: #eef3f8f2;
+  position: sticky;
+  top: -24px;
+  z-index: 3;
+}
+
+.editor-workspace .dialog-actions {
+  background: #eef3f8f2;
+  border-top: 1px solid var(--border);
+  bottom: -48px;
+  margin-top: 18px;
+  padding: 12px 0;
+  position: sticky;
+  z-index: 3;
+}
+
+.presence {
+  color: #60768a;
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.asset-picker {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  max-height: 280px;
+  overflow: auto;
+  padding: 8px;
+}
+
+.token-result {
+  background: #eaf6ed;
+  border: 1px solid #9dc9a7;
+  border-radius: 9px;
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px;
+}
+
+.token-result code {
+  background: #fff;
+  border: 1px solid #bad5c0;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  user-select: all;
+}

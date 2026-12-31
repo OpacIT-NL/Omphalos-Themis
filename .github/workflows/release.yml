@@ -1,0 +1,84 @@
+name: Tagged release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Linux release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Determine release version
+        shell: bash
+        run: |
+          release_version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$release_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Unsupported release tag: $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          echo "RELEASE_VERSION=$release_version" >> "$GITHUB_ENV"
+
+      - name: Install Flatpak build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes flatpak flatpak-builder fuse3
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Apply tag version to packages
+        run: |
+          npm version "$RELEASE_VERSION" --no-git-tag-version --workspaces --include-workspace-root
+          npm pkg set "homepage=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" --workspace @domino/desktop
+
+      - name: Build desktop packages
+        run: npm run dist:desktop
+
+      - name: Build self-contained server archive
+        run: npm run dist:server
+
+      - name: Collect and checksum release files
+        shell: bash
+        run: |
+          mkdir release
+          cp apps/desktop/dist/*.deb release/
+          cp apps/desktop/dist/*.flatpak release/
+          cp "dist/Themis-server-${RELEASE_VERSION}.zip" release/
+          cd release
+          sha256sum ./*.deb ./*.flatpak ./*.zip > SHA256SUMS.txt
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Themis-${{ env.RELEASE_VERSION }}
+          path: release/
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Themis ${RELEASE_VERSION}"
+          gh release upload "$GITHUB_REF_NAME" release/* --clobber

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS client_contacts (
+  id CHAR(36) PRIMARY KEY,
+  client_id CHAR(36) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  job_title VARCHAR(150) NULL,
+  department VARCHAR(150) NULL,
+  email VARCHAR(320) NULL,
+  phone VARCHAR(50) NULL,
+  mobile VARCHAR(50) NULL,
+  notes TEXT NULL,
+  primary_marker TINYINT NULL,
+  created_by CHAR(36) NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  CONSTRAINT client_contacts_client_fk FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE,
+  CONSTRAINT client_contacts_creator_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT client_contacts_primary_check CHECK (primary_marker IS NULL OR primary_marker = 1),
+  UNIQUE client_contacts_one_primary_uq (client_id, primary_marker),
+  INDEX client_contacts_client_name_idx (client_id, name)
+) ENGINE=InnoDB;

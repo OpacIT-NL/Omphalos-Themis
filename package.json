@@ -5,13 +5,22 @@
   "description": "A Notes-inspired CRM, dossier and e-mail archive suite",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "start": "npm run start --workspace @domino/server",
+    "start": "node server.js",
     "dev": "npm run dev --workspace @domino/server",
     "desktop": "npm run start --workspace @domino/desktop",
+    "dist:desktop": "npm run dist:linux --workspace @domino/desktop",
+    "dist:server": "node scripts/package-server.mjs",
     "db:migrate": "npm run db:migrate --workspace @domino/server",
     "admin:create": "npm run admin:create --workspace @domino/server",
     "key:generate": "npm run key:generate --workspace @domino/server",
-    "test": "npm test --workspaces --if-present"
+    "test": "npm test --workspaces --if-present",
+    "test:itsm-ui": "node scripts/test-itsm-ui.cjs"
+  },
+  "overrides": {
+    "@electron/universal": "3.0.6",
+    "minimatch@>=7.0.0 <=11.0.7": "11.0.28",
+    "semver@>=7.0.0 <7.8.6": "7.8.6",
+    "tar@<=8.0.1": "8.2.2"
   },
   "engines": { "node": ">=22.13.0" },
   "license": "UNLICENSED"

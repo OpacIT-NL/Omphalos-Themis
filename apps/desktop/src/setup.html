@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Link Themis server</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color:#272820; background:#e8e4d7; }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:32px; background:radial-gradient(circle at 20% 10%,#f8f6ef 0,#e8e4d7 55%,#d8d1bd 100%); }
+    main { width:min(560px,100%); padding:40px; border:1px solid #c8c0aa; border-radius:18px; background:rgba(255,255,255,.82); box-shadow:0 24px 70px rgba(62,55,35,.18); }
+    .mark { width:48px; height:48px; display:grid; place-items:center; border-radius:12px; color:white; background:#34382b; font-size:26px; font-weight:800; }
+    h1 { margin:22px 0 8px; font-size:30px; letter-spacing:-.03em; }
+    p { margin:0 0 24px; color:#626354; line-height:1.55; }
+    label { display:grid; gap:8px; font-weight:700; }
+    input { width:100%; padding:13px 14px; border:1px solid #aaa48f; border-radius:9px; background:white; color:#24251f; font:inherit; outline:none; }
+    input:focus { border-color:#58633f; box-shadow:0 0 0 3px rgba(88,99,63,.16); }
+    small { color:#747568; font-weight:400; line-height:1.45; }
+    button { width:100%; margin-top:22px; padding:13px 18px; border:0; border-radius:9px; background:#465132; color:white; font:inherit; font-weight:750; cursor:pointer; }
+    button:disabled { opacity:.62; cursor:wait; }
+    .error { min-height:1.4em; margin:14px 0 0; color:#a1302c; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">D</div>
+    <h1>Link your Themis server</h1>
+    <p>This desktop application needs the address of the Themis server your organization uses.</p>
+    <form id="server-form">
+      <label>Server URL
+        <input id="server-url" name="serverUrl" type="url" placeholder="https://themis.example.com" autocomplete="url" required autofocus>
+        <small>Remote servers must use HTTPS. HTTP is accepted only for localhost development servers.</small>
+      </label>
+      <div id="error" class="error" role="alert"></div>
+      <button id="connect" type="submit">Save and connect</button>
+    </form>
+  </main>
+  <script src="setup.js"></script>
+</body>
+</html>

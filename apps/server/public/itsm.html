@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Themis ITSM</title>
+  <link rel="stylesheet" href="/itsm-full.css?v=20261228.3">
+  <link rel="stylesheet" href="/itsm-tables.css?v=20261228.3">
+  <link rel="stylesheet" href="/itsm-editors.css?v=20261228.3">
+  <link rel="stylesheet" href="/itsm-controls.css?v=20261228.3">
+</head>
+<body>
+  <section id="login-view" class="login-view" hidden>
+    <div class="login-card">
+      <div class="brand-mark" aria-hidden="true">T</div>
+      <p class="eyebrow">THEMIS ITSM</p>
+      <h1>OpacIT Omphalos Themis</h1>
+      <p class="muted">Sign in to Service Management with your Themis account.</p>
+      <button id="login-return-domino" type="button">← Return to Themis</button>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required autofocus></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="primary wide" type="submit">Open ITSM</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="itsm-view" class="app" hidden>
+    <header class="topbar">
+      <div class="wordmark"><span class="mini-mark">T</span><strong>Themis ITSM</strong></div>
+      <div class="top-actions">
+        <span id="connection" class="connection connecting"><i></i>Connecting</span>
+        <span id="identity"></span>
+        <button id="refresh" class="quiet" type="button">Refresh</button>
+        <button id="logout" class="quiet" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="workbench">
+      <nav id="module-nav" class="rail" aria-label="ITSM modules"></nav>
+      <main class="main">
+        <header class="page-head">
+          <div><p class="eyebrow">SERVICE MANAGEMENT</p><h1 id="page-title">Overview</h1><p id="page-subtitle" class="muted"></p></div>
+          <div class="toolbar"><input id="search" type="search" placeholder="Search number, title or client" aria-label="Search ITSM records"><button id="new-record" class="primary" type="button">New record</button></div>
+        </header>
+        <section id="metrics" class="metrics" aria-label="Record totals"></section>
+        <div id="records" class="table-wrap"></div>
+      </main>
+    </div>
+    <footer class="statusbar"><span id="status">Ready</span><span id="clock"></span></footer>
+  </div>
+
+  <script type="module" src="/itsm-full.js?v=20261228.3"></script>
+</body>
+</html>

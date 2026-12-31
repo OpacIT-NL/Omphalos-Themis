@@ -2,13 +2,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConfig } from '../src/config.js';
-import { createDatabase } from '../src/db.js';
+import { createDatabase, verifyDatabaseConnection } from '../src/db.js';
 
 const directory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 const config = loadConfig({ requireKey: false });
-const db = createDatabase(config.databaseUrl);
+const db = createDatabase(config);
 
 try {
+  await verifyDatabaseConnection(db, config);
   await db.query('CREATE TABLE IF NOT EXISTS schema_migrations (version VARCHAR(100) PRIMARY KEY, applied_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)) ENGINE=InnoDB');
   const [rows] = await db.query('SELECT version FROM schema_migrations');
   const applied = new Set(rows.map(row => row.version));

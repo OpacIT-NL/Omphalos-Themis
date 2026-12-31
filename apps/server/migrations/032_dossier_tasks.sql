@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS dossier_tasks (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  dossier_id CHAR(36) NOT NULL,
+  title VARCHAR(240) NOT NULL,
+  description TEXT NULL,
+  priority ENUM('low','normal','high','urgent') NOT NULL DEFAULT 'normal',
+  due_on DATE NULL,
+  assigned_to CHAR(36) NULL,
+  completed BOOLEAN NOT NULL DEFAULT FALSE,
+  completed_at TIMESTAMP(6) NULL,
+  completed_by CHAR(36) NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_by CHAR(36) NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  CONSTRAINT dossier_tasks_dossier_fk FOREIGN KEY (dossier_id) REFERENCES dossiers(id) ON DELETE CASCADE,
+  CONSTRAINT dossier_tasks_assignee_fk FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT dossier_tasks_completed_by_fk FOREIGN KEY (completed_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT dossier_tasks_creator_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL,
+  INDEX dossier_tasks_checklist_idx (dossier_id,completed,sort_order,due_on),
+  INDEX dossier_tasks_assignee_idx (assigned_to,completed,due_on)
+) ENGINE=InnoDB;
